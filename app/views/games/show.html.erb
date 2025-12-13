@@ -1,0 +1,107 @@
+<!-- Move History -->
+<div class="bg-white rounded-lg shadow-lg p-4 mt-4">
+  <h3 class="font-bold text-lg mb-2">Move History</h3>
+  <div class="max-h-40 overflow-y-auto text-sm">
+    <% @game.instance_variable_get(:@move_history).reverse.each_with_index do |move, index| %>
+      <div class="py-1 border-b">
+        <span class="font-semibold <%= move[:player] == :red ? 'text-red-500' : 'text-gray-800' %>">
+          <%= move[:player].to_s.capitalize %>:
+        </span>
+        <%= move[:from].inspect %> → <%= move[:to].inspect %>
+        <% if move[:captured] %>
+          <span class="text-red-600 font-bold">✕</span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
+<script>
+  let selectedSquare = null;
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const squares = document.querySelectorAll('.game-square');
+
+    squares.forEach(square => {
+      square.addEventListener('click', function() {
+        const row = parseInt(this.dataset.row);
+        const col = parseInt(this.dataset.col);
+        const hasPiece = this.dataset.hasPiece === 'true';
+        const pieceColor = this.dataset.pieceColor;
+        const currentPlayer = '<%= @game.current_player %>';
+
+        // First click - select a piece
+        if (!selectedSquare && hasPiece && pieceColor === currentPlayer) {
+          selectedSquare = { row, col, element: this };
+          this.classList.add('ring-4', 'ring-yellow-400', 'ring-inset');
+          fetchAndHighlightValidMoves(row, col);
+        }
+        // Second click - attempt move or deselect
+        else if (selectedSquare) {
+          if (selectedSquare.row === row && selectedSquare.col === col) {
+            deselectSquare();
+          } else {
+            executeMove(selectedSquare.row, selectedSquare.col, row, col);
+          }
+        }
+      });
+    });
+  });
+
+  function deselectSquare() {
+    if (selectedSquare) {
+      selectedSquare.element.classList.remove('ring-4', 'ring-yellow-400', 'ring-inset');
+      clearHighlights();
+      selectedSquare = null;
+    }
+  }
+
+  async function fetchAndHighlightValidMoves(fromRow, fromCol) {
+    try {
+      const response = await fetch(`<%= valid_moves_game_path(@game_session) %>?from_row=${fromRow}&from_col=${fromCol}`);
+      const data = await response.json();
+
+      if (data.success && data.valid_moves) {
+        highlightValidMoves(data.valid_moves);
+      }
+    } catch (error) {
+      console.error('Error fetching valid moves:', error);
+    }
+  }
+
+  function highlightValidMoves(validMoves) {
+    clearHighlights();
+
+    validMoves.forEach(move => {
+      const square = document.querySelector(`[data-row="${move.row}"][data-col="${move.col}"]`);
+      if (square) {
+        const indicator = document.createElement('div');
+        indicator.className = 'valid-move-indicator absolute inset-0 bg-green-400 bg-opacity-40 rounded-full border-4 border-green-500 animate-pulse';
+        square.style.position = 'relative';
+        square.appendChild(indicator);
+      }
+    });
+  }
+
+  function clearHighlights() {
+    document.querySelectorAll('.valid-move-indicator').forEach(el => el.remove());
+  }
+
+  function executeMove(fromRow, fromCol, toRow, toCol) {
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = '<%= move_game_path(@game_session) %>';
+
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+
+    form.innerHTML = `
+      <input type="hidden" name="authenticity_token" value="${csrfToken}">
+      <input type="hidden" name="from_row" value="${fromRow}">
+      <input type="hidden" name="from_col" value="${fromCol}">
+      <input type="hidden" name="to_row" value="${toRow}">
+      <input type="hidden" name="to_col" value="${toCol}">
+    `;
+
+    document.body.appendChild(form);
+    form.submit();
+  }
+</script>

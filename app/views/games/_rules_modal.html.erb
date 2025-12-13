@@ -1,0 +1,72 @@
+<div id="rulesModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+  <div class="bg-white rounded-lg shadow-2xl p-8 max-w-2xl max-h-[90vh] overflow-y-auto">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-3xl font-bold text-gray-800">Checkers Rules</h2>
+      <button onclick="closeRulesModal()" class="text-gray-500 hover:text-gray-700">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="space-y-4 text-gray-700">
+      <section>
+        <h3 class="text-xl font-semibold mb-2 text-blue-600">🎯 Objective</h3>
+        <p>Capture all of your opponent's pieces or block them so they cannot move.</p>
+      </section>
+
+      <section>
+        <h3 class="text-xl font-semibold mb-2 text-blue-600">🚶 Movement</h3>
+        <ul class="list-disc list-inside space-y-1">
+          <li>Pieces move diagonally forward on dark squares only</li>
+          <li>Regular pieces can only move forward</li>
+          <li>Kings (crowned pieces) can move both forward and backward</li>
+          <li>You can only move one square at a time (unless capturing)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3 class="text-xl font-semibold mb-2 text-blue-600">👑 Kinging</h3>
+        <p>When a piece reaches the opposite end of the board, it becomes a King (shown with a crown). Kings can move in all diagonal directions.</p>
+      </section>
+
+      <section>
+        <h3 class="text-xl font-semibold mb-2 text-blue-600">⚔️ Capturing</h3>
+        <ul class="list-disc list-inside space-y-1">
+          <li>Jump over an opponent's piece diagonally to capture it</li>
+          <li><strong>Mandatory Capture:</strong> If you can capture, you MUST capture</li>
+          <li>Multiple jumps are allowed in one turn if available</li>
+          <li>Kings can capture forwards or backwards</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3 class="text-xl font-semibold mb-2 text-blue-600">🏆 Winning</h3>
+        <p>You win when your opponent has no pieces left or cannot make any legal moves.</p>
+      </section>
+
+      <section class="bg-blue-50 p-4 rounded-lg">
+        <h3 class="text-xl font-semibold mb-2 text-blue-600">⌨️ Keyboard Shortcuts</h3>
+        <ul class="space-y-1">
+          <li><kbd class="px-2 py-1 bg-gray-200 rounded">R</kbd> - Restart game</li>
+          <li><kbd class="px-2 py-1 bg-gray-200 rounded">N</kbd> - New game</li>
+          <li><kbd class="px-2 py-1 bg-gray-200 rounded">Esc</kbd> - Deselect piece</li>
+        </ul>
+      </section>
+    </div>
+
+    <button onclick="closeRulesModal()" class="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition">
+      Got It!
+    </button>
+  </div>
+</div>
+
+<script>
+  function openRulesModal() {
+    document.getElementById('rulesModal').classList.remove('hidden');
+  }
+
+  function closeRulesModal() {
+    document.getElementById('rulesModal').classList.add('hidden');
+  }
+</script>

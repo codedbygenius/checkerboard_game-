@@ -1,0 +1,30 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center p-4">
+  <div class="bg-white rounded-lg shadow-2xl p-8 max-w-md w-full">
+    <h1 class="text-4xl font-bold text-center mb-6 text-gray-800">Checkerboard Game</h1>
+
+    <div class="mb-8">
+      <div class="bg-red-100 border-l-4 border-red-500 p-4 mb-4">
+        <p class="text-red-700 font-semibold">Red Player</p>
+        <p class="text-sm text-red-600">Moves first • Starts at top</p>
+      </div>
+
+      <div class="bg-gray-800 border-l-4 border-gray-900 p-4">
+        <p class="text-white font-semibold">Black Player</p>
+        <p class="text-sm text-gray-300">Moves second • Starts at bottom</p>
+      </div>
+    </div>
+
+    <div class="mb-6 bg-blue-50 rounded-lg p-4">
+      <h2 class="font-semibold text-blue-900 mb-2">Game Rules:</h2>
+      <ul class="text-sm text-blue-800 space-y-1">
+        <li>• Move diagonally on dark squares only</li>
+        <li>• Capture by jumping over opponent pieces</li>
+        <li>• Must capture when possible</li>
+        <li>• Reach the opposite end to become a King</li>
+        <li>• Kings can move backwards</li>
+      </ul>
+    </div>
+
+    <%= button_to "Start New Game", games_path, method: :post, class: "w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200 transform hover:scale-105" %>
+  </div>
+</div>

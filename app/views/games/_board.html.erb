@@ -1,0 +1,45 @@
+<div class="inline-block border-8 border-gray-700 rounded-lg overflow-hidden">
+  <div class="grid grid-cols-8 gap-0" style="width: 640px; height: 640px;">
+    <% 8.times do |row| %>
+      <% 8.times do |col| %>
+        <% square = game.board.square_at(row, col) %>
+        <% is_dark = (row + col).odd? %>
+        <% piece = square.piece %>
+
+        <div
+          class="game-square flex items-center justify-center cursor-pointer transition-all duration-200 hover:opacity-80 <%= is_dark ? 'bg-gray-600' : 'bg-gray-200' %>"
+          data-row="<%= row %>"
+          data-col="<%= col %>"
+          data-has-piece="<%= piece.present? %>"
+          data-piece-color="<%= piece&.color %>"
+          style="width: 80px; height: 80px;">
+
+          <% if piece %>
+            <div class="relative">
+              <!-- Piece Circle -->
+              <div class="w-16 h-16 rounded-full border-4 flex items-center justify-center shadow-lg <%= piece.color == :red ? 'bg-red-500 border-red-700' : 'bg-gray-900 border-black' %>">
+
+                <!-- King Crown -->
+                <% if piece.king? %>
+                  <svg class="w-8 h-8 text-yellow-300" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 2l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/>
+                  </svg>
+                <% end %>
+              </div>
+
+              <!-- Piece Highlight for Current Player -->
+              <% if game.active? && piece.color == game.current_player %>
+                <div class="absolute inset-0 rounded-full border-2 border-yellow-300 animate-pulse"></div>
+              <% end %>
+            </div>
+          <% end %>
+
+          <!-- Square Coordinates (for debugging - can remove) -->
+          <div class="absolute top-0 left-0 text-xs text-gray-400 opacity-50 p-1">
+            <%= "#{row},#{col}" %>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+</div>
